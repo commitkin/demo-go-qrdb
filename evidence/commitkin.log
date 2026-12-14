@@ -1,0 +1,102 @@
+Production Commitkin App 2043789, check 151613284800 on commitkin/demo-quic-go#1
+https://github.com/commitkin/demo-quic-go/pull/1/checks?check_run_id=151613284800
+Comparison 01a2745b-8a09-73a8-93dc-919a3222faa4
+Consumer workflow https://github.com/commitkin/demo-go-qrdb/actions/runs/49278044421
+Execution 01a2745b-8a0c-7615-aa3f-6f143c1c8a8b
+Base 616f5a7da27d2992ede61b635494ba418ed5c002 = quic-go b46b6107db2cbc070c55c9cccb969f0ee555b6d2 without .github
+Head 54ca59c2857480025fabd916462dc7923e523401 = quic-go 75a14060a642933891adbf1100b056a3392da7e7 without .github
+Proposed merge e92bc38f19fdbe6e443bfdf247c96cd0ed66ce99 shares the head tree ba7a54a9936417c72e4ff6ed79b11c2ab939dce9
+Consumer e25e213c4c7b95bcfff288ea27cfb87a4c80e869 = go-qrdb 348df2e5097fb6d88f916cd0335620fd1382ac59, focused module
+internal/webtransport tree bb18623e0539856a7874fa1fff2a2b3e4278a781
+golang:1.27.5-bookworm@sha256:d4287285014a0f2664e06158c254c19ac707abbdc2120e66cf6a5b6b6d29ed8f
+go test -run ^TestUpgradeFailures$ ./internal/webtransport
+Test setup moves only session_manager_test.go aside on all attempts (unrelated simnet.Start mismatch).
+The v0.65.0 label is the original requirement. See go list and the ZIP and source hashes for the selected code.
+
+Selected workflow output with UTC timestamps, in order (base, candidate, retry)
+2026-12-14T11:41:45.6363120Z Digest: sha256:d4287285014a0f2664e06158c254c19ac707abbdc2120e66cf6a5b6b6d29ed8f
+2026-12-14T11:42:04.9996406Z go version go1.27.5 linux/amd64
+2026-12-14T11:42:05.1514455Z github.com/quic-go/quic-go/http3 /tmp/commitkin-go-target/http3
+2026-12-14T11:42:05.1534238Z github.com/jeremyhahn/go-qrdb/internal/webtransport /work/internal/webtransport
+2026-12-14T11:42:05.1574249Z github.com/quic-go/quic-go v0.65.0 => /tmp/commitkin-go-target
+2026-12-14T11:42:05.1614567Z e23273cee202884c678513175827cf43e0c43aeeedbd60413fafdcc066f8d91b  /inputs/change.zip
+2026-12-14T11:42:05.1617404Z e94b98218bc505743c115750db33ee99d01375869163b841ca31fe1699ae005c  /tmp/commitkin-go-target/http3/response_writer.go
+2026-12-14T11:42:05.1619275Z 873e32f723e6a6abe86b0606dfe8e9b091cbdb444e26f48a0b24476361dc5c6a  internal/webtransport/server.go
+2026-12-14T11:42:05.8498870Z COMMITKIN_PACKAGE {"artifact":"e23273cee202884c678513175827cf43e0c43aeeedbd60413fafdcc066f8d91b","dependencies":"669d95a01db8117fc45c664764bdf223c05754e3457b5265b3e11c5934599323","installed":"e23273cee202884c678513175827cf43e0c43aeeedbd60413fafdcc066f8d91b","selected_version":"v0.65.0"}
+2026-12-14T11:42:05.8500884Z COMMITKIN_TEST_START
+2026-12-14T11:42:20.7942179Z COMMITKIN_RESULTS {"Passed":2,"Failures":null}
+2026-12-14T11:42:22.2241882Z go version go1.27.5 linux/amd64
+2026-12-14T11:42:22.3657334Z github.com/quic-go/quic-go/http3 /tmp/commitkin-go-target/http3
+2026-12-14T11:42:22.3658871Z github.com/jeremyhahn/go-qrdb/internal/webtransport /work/internal/webtransport
+2026-12-14T11:42:22.3723263Z github.com/quic-go/quic-go v0.65.0 => /tmp/commitkin-go-target
+2026-12-14T11:42:22.3775228Z 771799064a8a126fcbc686092b17a25e7c22a15242c2c5563e2468bd23bf2c57  /inputs/change.zip
+2026-12-14T11:42:22.3776548Z 9aa7d5cdae129594aa48fd5a14d9bd132c46effdbdb0b0ca0fd440f9fe4b97c7  /tmp/commitkin-go-target/http3/response_writer.go
+2026-12-14T11:42:22.3777852Z 873e32f723e6a6abe86b0606dfe8e9b091cbdb444e26f48a0b24476361dc5c6a  internal/webtransport/server.go
+2026-12-14T11:42:23.0548899Z COMMITKIN_PACKAGE {"artifact":"771799064a8a126fcbc686092b17a25e7c22a15242c2c5563e2468bd23bf2c57","dependencies":"669d95a01db8117fc45c664764bdf223c05754e3457b5265b3e11c5934599323","installed":"771799064a8a126fcbc686092b17a25e7c22a15242c2c5563e2468bd23bf2c57","selected_version":"v0.65.0"}
+2026-12-14T11:42:23.0551623Z COMMITKIN_TEST_START
+2026-12-14T11:42:37.1131650Z COMMITKIN_RESULTS {"Passed":0,"Failures":["Downstream build failed · github.com/jeremyhahn/go-qrdb/internal/webtransport · internal/webtransport/server.go:483:19: assignment mismatch: 2 variables but streamer.HTTPStream returns 1 value | internal/webtransport/server.go:503:14: assignment mismatch: 2 variables but streamer.HTTPStream returns 1 value"]}
+2026-12-14T11:42:38.1137891Z go version go1.27.5 linux/amd64
+2026-12-14T11:42:38.2693926Z github.com/quic-go/quic-go/http3 /tmp/commitkin-go-target/http3
+2026-12-14T11:42:38.2694856Z github.com/jeremyhahn/go-qrdb/internal/webtransport /work/internal/webtransport
+2026-12-14T11:42:38.2757095Z github.com/quic-go/quic-go v0.65.0 => /tmp/commitkin-go-target
+2026-12-14T11:42:38.2808518Z 771799064a8a126fcbc686092b17a25e7c22a15242c2c5563e2468bd23bf2c57  /inputs/change.zip
+2026-12-14T11:42:38.2809860Z 9aa7d5cdae129594aa48fd5a14d9bd132c46effdbdb0b0ca0fd440f9fe4b97c7  /tmp/commitkin-go-target/http3/response_writer.go
+2026-12-14T11:42:38.2812090Z 873e32f723e6a6abe86b0606dfe8e9b091cbdb444e26f48a0b24476361dc5c6a  internal/webtransport/server.go
+2026-12-14T11:42:38.9762909Z COMMITKIN_PACKAGE {"artifact":"771799064a8a126fcbc686092b17a25e7c22a15242c2c5563e2468bd23bf2c57","dependencies":"669d95a01db8117fc45c664764bdf223c05754e3457b5265b3e11c5934599323","installed":"771799064a8a126fcbc686092b17a25e7c22a15242c2c5563e2468bd23bf2c57","selected_version":"v0.65.0"}
+2026-12-14T11:42:38.9765375Z COMMITKIN_TEST_START
+2026-12-14T11:42:52.9979779Z COMMITKIN_RESULTS {"Passed":0,"Failures":["Downstream build failed · github.com/jeremyhahn/go-qrdb/internal/webtransport · internal/webtransport/server.go:483:19: assignment mismatch: 2 variables but streamer.HTTPStream returns 1 value | internal/webtransport/server.go:503:14: assignment mismatch: 2 variables but streamer.HTTPStream returns 1 value"]}
+
+Independent local builds in fresh offline containers using the same ZIPs, all test files present.
+base
+go version go1.27.5 linux/amd64
+off
+off
+/root/.cache/go-build
+cd0105443baf36c28955011a5c3fc124b12bd1d7d9ec7a22a0fc1e03887bab50  go.mod
+d2cc8c8c007d2bbe56f4e795dadd6126fb0c696a9fad522fba0a2b5ac45d1aea  go.sum
+873e32f723e6a6abe86b0606dfe8e9b091cbdb444e26f48a0b24476361dc5c6a  internal/webtransport/server.go
+e23273cee202884c678513175827cf43e0c43aeeedbd60413fafdcc066f8d91b  /inputs/change.zip
+github.com/quic-go/quic-go/http3 /tmp/commitkin-go-target/http3
+github.com/jeremyhahn/go-qrdb/internal/webtransport /work/internal/webtransport
+github.com/quic-go/quic-go v0.65.0 => /tmp/commitkin-go-target
+e94b98218bc505743c115750db33ee99d01375869163b841ca31fe1699ae005c  /tmp/commitkin-go-target/http3/response_writer.go
+go build ./internal/webtransport
+build exit 0
+
+candidate
+go version go1.27.5 linux/amd64
+off
+off
+/root/.cache/go-build
+cd0105443baf36c28955011a5c3fc124b12bd1d7d9ec7a22a0fc1e03887bab50  go.mod
+d2cc8c8c007d2bbe56f4e795dadd6126fb0c696a9fad522fba0a2b5ac45d1aea  go.sum
+873e32f723e6a6abe86b0606dfe8e9b091cbdb444e26f48a0b24476361dc5c6a  internal/webtransport/server.go
+771799064a8a126fcbc686092b17a25e7c22a15242c2c5563e2468bd23bf2c57  /inputs/change.zip
+github.com/quic-go/quic-go/http3 /tmp/commitkin-go-target/http3
+github.com/jeremyhahn/go-qrdb/internal/webtransport /work/internal/webtransport
+github.com/quic-go/quic-go v0.65.0 => /tmp/commitkin-go-target
+9aa7d5cdae129594aa48fd5a14d9bd132c46effdbdb0b0ca0fd440f9fe4b97c7  /tmp/commitkin-go-target/http3/response_writer.go
+go build ./internal/webtransport
+# github.com/jeremyhahn/go-qrdb/internal/webtransport
+internal/webtransport/server.go:483:19: assignment mismatch: 2 variables but streamer.HTTPStream returns 1 value
+internal/webtransport/server.go:503:14: assignment mismatch: 2 variables but streamer.HTTPStream returns 1 value
+build exit 1
+
+retry
+go version go1.27.5 linux/amd64
+off
+off
+/root/.cache/go-build
+cd0105443baf36c28955011a5c3fc124b12bd1d7d9ec7a22a0fc1e03887bab50  go.mod
+d2cc8c8c007d2bbe56f4e795dadd6126fb0c696a9fad522fba0a2b5ac45d1aea  go.sum
+873e32f723e6a6abe86b0606dfe8e9b091cbdb444e26f48a0b24476361dc5c6a  internal/webtransport/server.go
+771799064a8a126fcbc686092b17a25e7c22a15242c2c5563e2468bd23bf2c57  /inputs/change.zip
+github.com/quic-go/quic-go/http3 /tmp/commitkin-go-target/http3
+github.com/jeremyhahn/go-qrdb/internal/webtransport /work/internal/webtransport
+github.com/quic-go/quic-go v0.65.0 => /tmp/commitkin-go-target
+9aa7d5cdae129594aa48fd5a14d9bd132c46effdbdb0b0ca0fd440f9fe4b97c7  /tmp/commitkin-go-target/http3/response_writer.go
+go build ./internal/webtransport
+# github.com/jeremyhahn/go-qrdb/internal/webtransport
+internal/webtransport/server.go:483:19: assignment mismatch: 2 variables but streamer.HTTPStream returns 1 value
+internal/webtransport/server.go:503:14: assignment mismatch: 2 variables but streamer.HTTPStream returns 1 value
+build exit 1

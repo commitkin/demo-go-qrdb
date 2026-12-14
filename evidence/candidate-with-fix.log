@@ -1,0 +1,53 @@
+Separate local control in a fresh offline Linux amd64 container
+golang:1.27.5-bookworm@sha256:d4287285014a0f2664e06158c254c19ac707abbdc2120e66cf6a5b6b6d29ed8f
+Commitkin Go suite from ec5c8c7e5ac97988e019d903f2bbaaee3fa47e83
+Consumer e25e213c4c7b95bcfff288ea27cfb87a4c80e869
+Only source change: replace internal/webtransport/server.go with the file from
+https://github.com/automate-the-things/go-qrdb/blob/d944dacf8c113f1385a5e0c3dc6c409ff4572884/internal/webtransport/server.go
+Same test setup, dependencies and candidate ZIP as both failed attempts, built from quic-go 75a14060a642933891adbf1100b056a3392da7e7.
+The first two off values below are GOWORK and GOPROXY.
+
+control
+go version go1.27.5 linux/amd64
+off
+off
+/root/.cache/go-build
+cd0105443baf36c28955011a5c3fc124b12bd1d7d9ec7a22a0fc1e03887bab50  go.mod
+d2cc8c8c007d2bbe56f4e795dadd6126fb0c696a9fad522fba0a2b5ac45d1aea  go.sum
+870414678e630a5e5fe192b2b5195485461e652e96a6f3dc473d87882c04bc24  internal/webtransport/server.go
+771799064a8a126fcbc686092b17a25e7c22a15242c2c5563e2468bd23bf2c57  /inputs/change.zip
+go test -run ^TestUpgradeFailures$ ./internal/webtransport (via Commitkin Go suite)
+go version go1.27.5 linux/amd64
+github.com/quic-go/quic-go/http3 /tmp/commitkin-go-target/http3
+github.com/jeremyhahn/go-qrdb/internal/webtransport /work/internal/webtransport
+github.com/quic-go/quic-go v0.65.0 => /tmp/commitkin-go-target
+771799064a8a126fcbc686092b17a25e7c22a15242c2c5563e2468bd23bf2c57  /inputs/change.zip
+9aa7d5cdae129594aa48fd5a14d9bd132c46effdbdb0b0ca0fd440f9fe4b97c7  /tmp/commitkin-go-target/http3/response_writer.go
+870414678e630a5e5fe192b2b5195485461e652e96a6f3dc473d87882c04bc24  internal/webtransport/server.go
+COMMITKIN_PACKAGE {"artifact":"771799064a8a126fcbc686092b17a25e7c22a15242c2c5563e2468bd23bf2c57","dependencies":"669d95a01db8117fc45c664764bdf223c05754e3457b5265b3e11c5934599323","installed":"771799064a8a126fcbc686092b17a25e7c22a15242c2c5563e2468bd23bf2c57","selected_version":"v0.65.0"}
+COMMITKIN_TEST_START
+COMMITKIN_RESULTS {"Passed":2,"Failures":null}
+test exit 0
+github.com/quic-go/quic-go/http3 /tmp/commitkin-go-target/http3
+github.com/jeremyhahn/go-qrdb/internal/webtransport /work/internal/webtransport
+github.com/quic-go/quic-go v0.65.0 => /tmp/commitkin-go-target
+9aa7d5cdae129594aa48fd5a14d9bd132c46effdbdb0b0ca0fd440f9fe4b97c7  /tmp/commitkin-go-target/http3/response_writer.go
+go build ./internal/webtransport
+build exit 0
+
+Separate build with all test files present
+control
+go version go1.27.5 linux/amd64
+off
+off
+/root/.cache/go-build
+cd0105443baf36c28955011a5c3fc124b12bd1d7d9ec7a22a0fc1e03887bab50  go.mod
+d2cc8c8c007d2bbe56f4e795dadd6126fb0c696a9fad522fba0a2b5ac45d1aea  go.sum
+870414678e630a5e5fe192b2b5195485461e652e96a6f3dc473d87882c04bc24  internal/webtransport/server.go
+771799064a8a126fcbc686092b17a25e7c22a15242c2c5563e2468bd23bf2c57  /inputs/change.zip
+github.com/quic-go/quic-go/http3 /tmp/commitkin-go-target/http3
+github.com/jeremyhahn/go-qrdb/internal/webtransport /work/internal/webtransport
+github.com/quic-go/quic-go v0.65.0 => /tmp/commitkin-go-target
+9aa7d5cdae129594aa48fd5a14d9bd132c46effdbdb0b0ca0fd440f9fe4b97c7  /tmp/commitkin-go-target/http3/response_writer.go
+go build ./internal/webtransport
+build exit 0
