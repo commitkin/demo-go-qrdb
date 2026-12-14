@@ -35,7 +35,7 @@ jobs:
       COMMITKIN_GO_IMAGE: golang:1.27.5-bookworm@sha256:d4287285014a0f2664e06158c254c19ac707abbdc2120e66cf6a5b6b6d29ed8f
       COMMITKIN_GO_PREPARED: "false"
       COMMITKIN_GO_POSTGRES: ""
-      COMMITKIN_GO_SETUP: ""
+      COMMITKIN_GO_SETUP: "sh replay-setup.sh"
       COMMITKIN_GO_BUILD_SETUP: ""
       COMMITKIN_RUST_IMAGE: rust:1.100.1-bookworm
       COMMITKIN_RUST_PREPARED: "false"
